@@ -1,10 +1,18 @@
-FROM node:24
-
+FROM node:24-alpine AS deps
 WORKDIR /app
 
-COPY . .
+COPY package*.json ./
+RUN npm ci --omit=dev
 
-RUN npm install
+FROM node:24-alpine AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+COPY --from=deps --chown=node:node /app/node_modules ./node_modules
+COPY --chown=node:node server.js package.json ./
+
+USER node
 
 EXPOSE 4000
 

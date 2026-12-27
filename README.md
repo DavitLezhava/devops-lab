@@ -1,6 +1,6 @@
 # DevOps Lab — Docker & Kubernetes Intensive
 
-A hands-on, 7-day production-style DevOps project built to revise and master **Docker**, **Docker Compose**, **CI/CD security scanning**, **Kubernetes**, and **Helm** using a multi-service JavaScript stack.
+DevOps project built to master **Docker**, **Docker Compose**, **CI/CD security scanning**, **Kubernetes**, and **Helm** using a multi-service JavaScript stack.
 
 ## Architecture
 
@@ -21,7 +21,7 @@ devops-lab/
 ├── services/
 │   ├── api/                 # Express API (Dockerfile + .dockerignore)
 │   ├── worker/              # Node.js Redis worker
-│   └── web/                 # Next.js frontend
+│   └── web/                 # Next.js frontend (standalone + multi-stage)
 ├── docker/
 │   ├── compose.dev.yml      # Local development stack
 │   └── compose.prod.yml     # Hardened production stack
@@ -30,6 +30,6 @@ devops-lab/
 │   ├── storage/             # StatefulSet & PVC for PostgreSQL
 │   ├── ingress/             # Ingress rules & NetworkPolicies
 │   └── helm/                # Packaged Helm chart
-├── .github/workflows/       # CI: Build, Trivy scan, 
-├── README.md
-└── .gitignore
+├── .github/workflows/       # CI: Build, Trivy scan, push to GHCR
+├── .gitignore
+└── README.md
